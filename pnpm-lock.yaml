@@ -195,9 +195,15 @@ importers:
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
+      '@types/serve-static':
+        specifier: ^2.2.0
+        version: 2.2.0
       express:
         specifier: ^5.3.0
         version: 5.3.0
+      serve-static:
+        specifier: ^2.2.1
+        version: 2.2.1
       tsdown:
         specifier: ^0.23.9
         version: 0.23.9(tsx@4.23.15)(typescript@7.0.2)
@@ -215,6 +221,16 @@ importers:
         version: 3.2.7(@types/node@26.6.11)(lightningcss@1.33.0)(tsx@4.23.15)
 
   playground/express:
+    dependencies:
+      vue:
+        specifier: ^3.5.47
+        version: 3.5.47(typescript@7.0.2)
+    devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: ^6.1.1
+        version: 6.1.1(vite@8.4.2(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15))(vue@3.5.47(typescript@7.0.2))
+
+  playground/node:
     dependencies:
       vue:
         specifier: ^3.5.47

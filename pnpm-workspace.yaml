@@ -6,3 +6,4 @@ minimumReleaseAgeExclude:
 
 packages:
   - ./playground/express
+  - ./playground/node

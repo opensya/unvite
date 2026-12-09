@@ -1,7 +1,11 @@
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
-  entry: ["src/index.ts", "src/plugins/express/index.ts"],
+  entry: [
+    "src/index.ts",
+    "src/plugins/express/index.ts",
+    "src/plugins/node/index.ts",
+  ],
 
   dts: { generator: "oxc" },
   deps: { neverBundle: true },
