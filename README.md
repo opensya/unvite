@@ -30,7 +30,7 @@ pnpm add express
 
 ```typescript
 import express from "express";
-import { plugin } from "unvite/express";
+import { plugin } from "unvite/plugins/express";
 
 const app = express();
 
