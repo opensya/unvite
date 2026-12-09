@@ -1,0 +1,77 @@
+{
+  "name": "unvite",
+  "type": "module",
+  "version": "0.26.0",
+  "description": "Universal Vite integration for HTTP servers.",
+  "homepage": "https://github.com/opensya/unvite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opensya/unvite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/opensya/unvite/issues"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.mjs",
+      "require": "./dist/cjs/index.cjs"
+    },
+    "./plugins/express": {
+      "import": "./dist/esm/plugins/express/index.mjs",
+      "require": "./dist/cjs/plugins/express/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.mjs",
+  "types": "./dist/cjs/index.d.cts",
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
+  },
+  "keywords": [
+    "vite",
+    "ssr",
+    "middleware",
+    "express",
+    "hmr",
+    "universal"
+  ],
+  "author": "",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.28.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.28.0",
+  "peerDependencies": {
+    "vite": "^8.4.2",
+    "express": "^5.3.0"
+  },
+  "peerDependenciesMeta": {
+    "express": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "express": "^5.3.0",
+    "tsdown": "^0.23.9",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.4",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "oruntime": "^0.26.1"
+  }
+}
