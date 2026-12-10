@@ -27,5 +27,5 @@ pnpm-debug.log*
 
 # IDE and OS files
 .idea/
-.vscode/
+# .vscode/
 .DS_Store
