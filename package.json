@@ -67,7 +67,7 @@
     "citty": "^0.2.2",
     "consola": "^3.4.2",
     "mime-types": "^3.0.2",
-    "oruntime": "^0.26.1"
+    "oruntime": "^0.27.0"
   },
   "devDependencies": {
     "@std/http": "jsr:^1",

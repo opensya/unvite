@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAgeExclude:
-  - oruntime@0.26.1
+  - oruntime@0.27.0
 
 packages:
   - ./playground/express

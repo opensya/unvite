@@ -195,8 +195,8 @@ importers:
         specifier: ^3.0.2
         version: 3.0.2
       oruntime:
-        specifier: ^0.26.1
-        version: 0.26.1
+        specifier: ^0.27.0
+        version: 0.27.0
     devDependencies:
       '@std/http':
         specifier: jsr:^1
@@ -1633,8 +1633,8 @@ packages:
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
-  oruntime@0.26.1:
-    resolution: {integrity: sha512-n5ANeyAgHGbPaLwzZbHDdkJ5o2x2remW9iuzy2Wsjh4T9v4SpVCBzuQ3QlSCf2/MxAozbBW8aDa+ePOdMRyPcw==}
+  oruntime@0.27.0:
+    resolution: {integrity: sha512-Udoo8CxTTbpPeFWDOCEyemSxXYqI8hv3QC+g4jaqSyW9U+I9gBXcmmoGIwwDb8u67tRAdh54llywqLAqmDBj+g==}
 
   oxfmt@0.82.0:
     resolution: {integrity: sha512-eiQrzNIwQd5Ew2UT6MX1a5vIYYocIlXv2w0eNooVMWaD0+DoeR7l4SflissRIMx8mNjHBlPi+xDBf6nAKJxYQw==}
@@ -3026,7 +3026,7 @@ snapshots:
     dependencies:
       wrappy: 1.0.2
 
-  oruntime@0.26.1: {}
+  oruntime@0.27.0: {}
 
   oxfmt@0.82.0:
     dependencies:
