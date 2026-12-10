@@ -9,17 +9,15 @@ const servers: Server[] = [];
 // Close every temporary server so tests do not leave open handles behind.
 afterEach(async () => {
   await Promise.all(
-    servers.splice(0).map(
-      (server) => {
-        if (!server.listening) {
-          return Promise.resolve();
-        }
+    servers.splice(0).map((server) => {
+      if (!server.listening) {
+        return Promise.resolve();
+      }
 
-        return new Promise<void>((resolve, reject) => {
-          server.close((error) => (error ? reject(error) : resolve()));
-        });
-      },
-    ),
+      return new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    }),
   );
 });
 

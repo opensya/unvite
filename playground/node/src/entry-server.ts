@@ -3,7 +3,7 @@ import { renderToString } from "vue/server-renderer";
 import { createApp } from "./app.js";
 import type { SSRHandler } from "../../../src/vite/vite.types.js";
 
-export const render: SSRHandler = async ({ request, template }) => {
+export const render: SSRHandler = async ({ template }) => {
   const app = createApp();
 
   const html = await renderToString(app);

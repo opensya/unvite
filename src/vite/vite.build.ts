@@ -49,10 +49,7 @@ export async function buildVite(
       build: {
         ...viteConfig.build,
 
-        ssr: resolve(
-          root,
-          ssrOptions.entry?.replace(/^\//, "") ?? "src/entry-server.ts",
-        ),
+        ssr: resolve(root, ssrOptions.entry?.replace(/^\//, "") ?? "src/entry-server.ts"),
 
         outDir: ssrOptions.serverOutDir ?? "dist/server",
       },

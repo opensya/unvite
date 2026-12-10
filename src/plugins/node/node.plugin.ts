@@ -63,11 +63,7 @@ async function createContext(): Promise<PluginContext> {
  * Renders requests that were not handled by Vite
  * or the static file middleware.
  */
-const renderMiddleware: NodeMiddleware = async (
-  req,
-  res,
-  next,
-): Promise<void> => {
+const renderMiddleware: NodeMiddleware = async (req, res, next): Promise<void> => {
   try {
     if (!vite.isSSR) {
       next();

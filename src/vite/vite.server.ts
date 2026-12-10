@@ -3,20 +3,10 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { readFile } from "node:fs/promises";
 
-import {
-  type ViteDevServer,
-  createServer,
-  loadConfigFromFile,
-  mergeConfig,
-} from "vite";
+import { type ViteDevServer, createServer, loadConfigFromFile, mergeConfig } from "vite";
 import { createRuntimeAdapter, type RuntimeAdapter } from "oruntime";
 
-import type {
-  InlineConfig,
-  SSRModule,
-  ViteBuildOptions,
-  ViteSSROptions,
-} from "./vite.types.js";
+import type { InlineConfig, SSRModule, ViteBuildOptions, ViteSSROptions } from "./vite.types.js";
 import { normalizeConfig } from "./vite.utils.js";
 import { buildVite } from "./vite.build.js";
 
@@ -185,33 +175,22 @@ export class ViteServer {
         throw new Error("Vite development server is unavailable.");
       }
 
-      const templatePath = resolve(
-        server.config.root,
-        this.ssrOptions.template ?? "index.html",
-      );
+      const templatePath = resolve(server.config.root, this.ssrOptions.template ?? "index.html");
 
       const template = await readFile(templatePath, "utf-8");
 
       const url = new URL(request.url);
 
-      return server.transformIndexHtml(
-        `${url.pathname}${url.search}`,
-        template,
-      );
+      return server.transformIndexHtml(`${url.pathname}${url.search}`, template);
     }
 
     if (!this.productionTemplatePromise) {
-      const templatePath = resolve(
-        this.outDir,
-        this.ssrOptions.template ?? "index.html",
-      );
+      const templatePath = resolve(this.outDir, this.ssrOptions.template ?? "index.html");
 
-      this.productionTemplatePromise = readFile(templatePath, "utf-8").catch(
-        (error) => {
-          this.productionTemplatePromise = undefined;
-          throw error;
-        },
-      );
+      this.productionTemplatePromise = readFile(templatePath, "utf-8").catch((error) => {
+        this.productionTemplatePromise = undefined;
+        throw error;
+      });
     }
 
     return this.productionTemplatePromise;
@@ -242,12 +221,10 @@ export class ViteServer {
 
       const entryUrl = pathToFileURL(entry).href;
 
-      this.productionModulePromise = import(/* @vite-ignore */ entryUrl).catch(
-        (error) => {
-          this.productionModulePromise = undefined;
-          throw error;
-        },
-      );
+      this.productionModulePromise = import(/* @vite-ignore */ entryUrl).catch((error) => {
+        this.productionModulePromise = undefined;
+        throw error;
+      });
     }
 
     return this.productionModulePromise;

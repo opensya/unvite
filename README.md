@@ -69,9 +69,12 @@ For HTTP servers using the standard `Request` and `Response` interfaces.
 import { plugin } from "unvite/plugins/web";
 
 export async function fetch(request: Request): Promise<Response> {
-  return await plugin(request) ?? new Response("Not Found", {
-    status: 404,
-  });
+  return (
+    (await plugin(request)) ??
+    new Response("Not Found", {
+      status: 404,
+    })
+  );
 }
 ```
 
@@ -126,14 +129,14 @@ unvite build --only-server
 
 ### Build options
 
-| Option | Description |
-| --- | --- |
-| `--only-client` | Build only the client bundle |
-| `--only-server` | Build only the SSR server bundle |
-| `--root` | Specify the project root |
-| `--config`, `-c` | Specify a configuration file |
-| `--mode`, `-m` | Specify the build mode |
-| `--help`, `-h` | Display help |
+| Option           | Description                      |
+| ---------------- | -------------------------------- |
+| `--only-client`  | Build only the client bundle     |
+| `--only-server`  | Build only the SSR server bundle |
+| `--root`         | Specify the project root         |
+| `--config`, `-c` | Specify a configuration file     |
+| `--mode`, `-m`   | Specify the build mode           |
+| `--help`, `-h`   | Display help                     |
 
 Add Unvite to your `package.json` scripts:
 

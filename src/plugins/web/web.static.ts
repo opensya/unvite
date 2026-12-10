@@ -13,11 +13,7 @@ import type { StaticOptions, WebMiddleware } from "./web.types.js";
 function isInsideRoot(root: string, path: string): boolean {
   const difference = relative(root, path);
 
-  return (
-    difference !== ".." &&
-    !difference.startsWith(`..${sep}`) &&
-    !isAbsolute(difference)
-  );
+  return difference !== ".." && !difference.startsWith(`..${sep}`) && !isAbsolute(difference);
 }
 
 /**

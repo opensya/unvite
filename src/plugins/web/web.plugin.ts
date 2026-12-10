@@ -53,9 +53,7 @@ async function createContext(): Promise<PluginContext> {
  * Converts a Web request into Node.js HTTP objects
  * compatible with Vite's middleware.
  */
-async function handleDevelopment(
-  request: Request,
-): Promise<Response | undefined> {
+async function handleDevelopment(request: Request): Promise<Response | undefined> {
   const server = await vite.getServer();
 
   if (!server) {
@@ -80,9 +78,7 @@ async function handleDevelopment(
 /**
  * Renders requests eligible for server-side rendering.
  */
-const renderMiddleware: WebMiddleware = async (
-  request,
-): Promise<Response | undefined> => {
+const renderMiddleware: WebMiddleware = async (request): Promise<Response | undefined> => {
   if (!vite.isSSR || !isSSRRequest(request)) {
     return undefined;
   }
@@ -95,9 +91,7 @@ const renderMiddleware: WebMiddleware = async (
  *
  * Returns undefined when the request is not handled.
  */
-export const plugin: WebMiddleware = async (
-  request,
-): Promise<Response | undefined> => {
+export const plugin: WebMiddleware = async (request): Promise<Response | undefined> => {
   const { staticMiddleware } = await initialize();
 
   const response = staticMiddleware

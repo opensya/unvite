@@ -6,7 +6,6 @@ export const cli = defineCommand({
     description: "Universal Vite integration for HTTP servers.",
   },
   subCommands: {
-    build: () =>
-      import("./commands/build.command.js").then((module) => module.default),
+    build: () => import("./commands/build.command.js").then((module) => module.default),
   },
 });

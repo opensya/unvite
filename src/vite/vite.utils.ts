@@ -29,7 +29,7 @@ export function normalizeConfig(config?: InlineConfig): ViteInlineConfig {
     return configOptions;
   }
 
-  const { options, ...ssrOptions } = ssr;
+  const { options: _, ...ssrOptions } = ssr;
 
   return {
     ...configOptions,

@@ -15,9 +15,7 @@ const vite = new ViteServer();
  * Vite expects Node.js HTTP objects, so the Web request
  * is converted through the universal HTTP adapter.
  */
-async function handleDevelopment(
-  request: Request,
-): Promise<Response | undefined> {
+async function handleDevelopment(request: Request): Promise<Response | undefined> {
   const server = await vite.getServer();
 
   if (!server) {
@@ -43,9 +41,7 @@ async function handleDevelopment(
  * Serves compiled client assets using Deno's
  * standard HTTP file server.
  */
-async function handleProduction(
-  request: Request,
-): Promise<Response | undefined> {
+async function handleProduction(request: Request): Promise<Response | undefined> {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return undefined;
   }
@@ -70,9 +66,7 @@ async function handleProduction(
 /**
  * Renders an HTML request when SSR is enabled.
  */
-async function renderMiddleware(
-  request: Request,
-): Promise<Response | undefined> {
+async function renderMiddleware(request: Request): Promise<Response | undefined> {
   if (!vite.isSSR || !isSSRRequest(request)) {
     return undefined;
   }
@@ -86,14 +80,10 @@ async function renderMiddleware(
  * Returns undefined when the request is not handled,
  * allowing the host application to provide a fallback.
  */
-export const plugin: DenoMiddleware = async (
-  request,
-): Promise<Response | undefined> => {
+export const plugin: DenoMiddleware = async (request): Promise<Response | undefined> => {
   await vite.initialize();
 
-  const response = vite.isDev
-    ? await handleDevelopment(request)
-    : await handleProduction(request);
+  const response = vite.isDev ? await handleDevelopment(request) : await handleProduction(request);
 
   if (response !== undefined) {
     return response;

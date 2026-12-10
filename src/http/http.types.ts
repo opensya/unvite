@@ -4,10 +4,7 @@ export type Awaitable<T> = T | Promise<T>;
 
 export type HttpHandler = (request: Request) => Awaitable<Response>;
 
-export type NodeHttpArguments = [
-  request: IncomingMessage,
-  response: ServerResponse,
-];
+export type NodeHttpArguments = [request: IncomingMessage, response: ServerResponse];
 
 export type WebHttpArguments = [request: Request, ...context: unknown[]];
 

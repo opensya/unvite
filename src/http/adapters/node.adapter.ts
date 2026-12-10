@@ -1,10 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-import type {
-  HttpAdapter,
-  HttpContext,
-  NodeHttpArguments,
-} from "../http.types.js";
+import type { HttpAdapter, HttpContext, NodeHttpArguments } from "../http.types.js";
 
 import { isNodeRequest, isNodeResponse } from "../http.guards.js";
 
@@ -23,10 +19,7 @@ export class NodeHttpAdapter implements HttpAdapter<NodeHttpArguments, void> {
     return isNodeRequest(args[0]) && isNodeResponse(args[1]);
   }
 
-  async adapt(
-    request: IncomingMessage,
-    response: ServerResponse,
-  ): Promise<HttpContext<void>> {
+  async adapt(request: IncomingMessage, response: ServerResponse): Promise<HttpContext<void>> {
     const controller = new AbortController();
 
     const handleClose = () => {
@@ -101,10 +94,7 @@ export class NodeHttpAdapter implements HttpAdapter<NodeHttpArguments, void> {
    * Request bodies are exposed as a Web ReadableStream. Node requires the
    * `duplex` flag when a streaming body is passed to the Request constructor.
    */
-  private async createRequest(
-    request: IncomingMessage,
-    signal: AbortSignal,
-  ): Promise<Request> {
+  private async createRequest(request: IncomingMessage, signal: AbortSignal): Promise<Request> {
     const method = request.method ?? "GET";
 
     const init: NodeRequestInit = {
@@ -176,9 +166,7 @@ export class NodeHttpAdapter implements HttpAdapter<NodeHttpArguments, void> {
     const { Readable } = await import("node:stream");
     const { pipeline } = await import("node:stream/promises");
 
-    const stream = Readable.fromWeb(
-      source.body as Parameters<typeof Readable.fromWeb>[0],
-    );
+    const stream = Readable.fromWeb(source.body as Parameters<typeof Readable.fromWeb>[0]);
 
     await pipeline(stream, target);
   }

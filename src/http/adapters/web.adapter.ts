@@ -43,17 +43,12 @@ export class WebHttpAdapter implements HttpAdapter<WebHttpArguments, Response> {
     req.headers = Object.fromEntries(request.headers);
     req.headers.host ??= url.host;
 
-    req.rawHeaders = Object.entries(req.headers).flatMap(([name, value]) => [
-      name,
-      String(value),
-    ]);
+    req.rawHeaders = Object.entries(req.headers).flatMap(([name, value]) => [name, String(value)]);
 
     // Bridge the Web request body to a Node readable stream while preserving
     // backpressure: pause the Web stream when req.push() reports a full buffer.
     if (request.body) {
-      const body = Readable.fromWeb(
-        request.body as Parameters<typeof Readable.fromWeb>[0],
-      );
+      const body = Readable.fromWeb(request.body as Parameters<typeof Readable.fromWeb>[0]);
 
       req._read = () => {
         body.resume();
@@ -96,11 +91,7 @@ export class WebHttpAdapter implements HttpAdapter<WebHttpArguments, Response> {
     // Capture bytes written by ServerResponse so they can be reconstructed as
     // a Web Response once the synthetic response finishes.
     socket._write = (chunk, encoding, callback) => {
-      chunks.push(
-        typeof chunk === "string"
-          ? Buffer.from(chunk, encoding)
-          : Buffer.from(chunk),
-      );
+      chunks.push(typeof chunk === "string" ? Buffer.from(chunk, encoding) : Buffer.from(chunk));
 
       callback();
     };
@@ -130,8 +121,7 @@ export class WebHttpAdapter implements HttpAdapter<WebHttpArguments, Response> {
 
         const body = raw.subarray(separator + 4);
 
-        const hasNoBody =
-          request.method === "HEAD" || [204, 205, 304].includes(res.statusCode);
+        const hasNoBody = request.method === "HEAD" || [204, 205, 304].includes(res.statusCode);
 
         // This bridge does not decode HTTP chunked framing. A response using
         // transfer-encoding therefore cannot be reconstructed safely here.

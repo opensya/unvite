@@ -39,9 +39,7 @@ export default defineCommand({
   },
   async run({ args }) {
     if (args["only-client"] && args["only-server"]) {
-      throw new Error(
-        "--only-client and --only-server cannot be used together.",
-      );
+      throw new Error("--only-client and --only-server cannot be used together.");
     }
 
     const target: BuildTarget = args["only-client"]

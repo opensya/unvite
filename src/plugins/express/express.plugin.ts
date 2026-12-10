@@ -57,11 +57,7 @@ async function createContext(): Promise<PluginContext> {
  * middleware. Only GET and HEAD requests that explicitly accept HTML are
  * considered by isSSRRequest().
  */
-const renderMiddleware: RequestHandler = async (
-  req,
-  res,
-  next,
-): Promise<void> => {
+const renderMiddleware: RequestHandler = async (req, res, next): Promise<void> => {
   try {
     if (!vite.isSSR) {
       next();

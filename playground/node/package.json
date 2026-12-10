@@ -2,15 +2,15 @@
   "name": "test-node",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "author": "",
+  "type": "module",
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch ./index.ts",
     "build": "tsx ./build.ts",
     "start": "NODE_ENV=production tsx index.ts"
   },
-  "keywords": [],
-  "author": "",
-  "type": "module",
   "dependencies": {
     "vue": "^3.5.47"
   },

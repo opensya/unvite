@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  isNodeRequest,
-  isNodeResponse,
-  isWebRequest,
-} from "../src/http/http.guards.js";
+import { isNodeRequest, isNodeResponse, isWebRequest } from "../src/http/http.guards.js";
 
 // Verify the structural checks used to select the correct HTTP adapter.
 describe("HTTP guards", () => {
