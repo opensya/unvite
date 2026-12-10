@@ -11,14 +11,9 @@ export function isSSRRequest(request: Request): boolean {
   return accept.split(",").some((value) => {
     const [mediaType, ...parameters] = value.trim().split(";");
 
-    const quality = parameters.find((parameter) =>
-      parameter.trim().startsWith("q="),
-    );
+    const quality = parameters.find((parameter) => parameter.trim().startsWith("q="));
 
-    return (
-      mediaType?.trim() === "text/html" &&
-      (!quality || Number(quality.trim().slice(2)) > 0)
-    );
+    return mediaType?.trim() === "text/html" && (!quality || Number(quality.trim().slice(2)) > 0);
   });
 }
 
