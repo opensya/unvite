@@ -11,7 +11,12 @@ import {
 } from "vite";
 import { createRuntimeAdapter, type RuntimeAdapter } from "oruntime";
 
-import type { InlineConfig, SSRModule, ViteSSROptions } from "./vite.types.js";
+import type {
+  InlineConfig,
+  SSRModule,
+  ViteBuildOptions,
+  ViteSSROptions,
+} from "./vite.types.js";
 import { normalizeConfig } from "./vite.utils.js";
 import { buildVite } from "./vite.build.js";
 
@@ -304,23 +309,27 @@ export class ViteServer {
    * Generates the browser bundle and, when SSR is enabled, the server bundle.
    * The --only-client and --only-server flags select a single target.
    */
-  async build(): Promise<void> {
-    const args = this.runtime.argv();
+  async build(options?: ViteBuildOptions): Promise<void> {
     const config = await this.initialize();
 
-    await buildVite(
-      {
-        ...config,
-        configFile: false,
-        mode: "production",
-      },
-      {
+    if (!options) {
+      const args = this.runtime.argv();
+      options = {
         target: args.includes("--only-client")
           ? "client"
           : args.includes("--only-server")
             ? "server"
             : "all",
+      };
+    }
+
+    await buildVite(
+      {
+        ...config,
+        configFile: false,
+        mode: config.mode ?? "production",
       },
+      options,
     );
   }
 }

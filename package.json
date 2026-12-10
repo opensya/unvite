@@ -16,6 +16,10 @@
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.cjs"
     },
+    "./cli": {
+      "import": "./dist/esm/cli/index.js",
+      "require": "./dist/cjs/cli/index.cjs"
+    },
     "./plugins/express": {
       "import": "./dist/esm/plugins/express/index.js",
       "require": "./dist/cjs/plugins/express/index.cjs"
@@ -33,6 +37,9 @@
   "main": "./dist/cjs/index.cjs",
   "module": "./dist/esm/index.js",
   "types": "./dist/cjs/index.d.cts",
+  "bin": {
+    "unvite": "./dist/esm/cli/index.js"
+  },
   "scripts": {
     "build": "tsdown",
     "test": "vitest",
@@ -84,6 +91,8 @@
     "vitest": "^3.2.4"
   },
   "dependencies": {
+    "citty": "^0.2.2",
+    "consola": "^3.4.2",
     "mime-types": "^3.0.2",
     "oruntime": "^0.26.1"
   },
