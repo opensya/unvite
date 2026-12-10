@@ -5,10 +5,11 @@ export default defineConfig({
     "src/index.ts",
     "src/plugins/express/index.ts",
     "src/plugins/node/index.ts",
+    "src/plugins/web/index.ts",
   ],
 
   dts: { generator: "oxc" },
-  deps: { neverBundle: true },
+  deps: { neverBundle: ["vite"] },
 
   exports: true,
   minify: true,
@@ -18,4 +19,8 @@ export default defineConfig({
     esm: { outDir: "dist/esm" },
     cjs: { outDir: "dist/cjs" },
   },
+
+  outExtensions: ({ format }) => ({
+    js: format === "es" ? ".js" : ".cjs",
+  }),
 });
