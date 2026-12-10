@@ -1,5 +1,7 @@
 # Unvite
 
+[![CI](https://github.com/opensya/unvite/actions/workflows/ci.yml/badge.svg)](https://github.com/opensya/unvite/actions/workflows/ci.yml)
+
 Universal Vite integration for HTTP servers.
 
 Unvite integrates Vite into your existing HTTP server without changing your backend architecture or requiring a specific frontend framework.

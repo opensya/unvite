@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+  pull_request:
+    branches:
+      - main
+      - dev
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node.js ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [24]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check formatting
+        run: pnpm run fmt:check
+
+      - name: Lint source code
+        run: pnpm run lint
+
+      - name: Type check
+        run: pnpm run typecheck
+
+      - name: Run unit tests
+        run: pnpm run test --run
+
+      - name: Build package
+        run: pnpm run build
+
+      - name: Verify ESM exports
+        run: |
+          node --input-type=module <<'EOF'
+          await import("unvite");
+          await import("unvite/plugins/node");
+          await import("unvite/plugins/express");
+          await import("unvite/plugins/web");
+          EOF
+
+      - name: Verify CommonJS exports
+        run: |
+          node <<'EOF'
+          require("unvite");
+          require("unvite/plugins/node");
+          require("unvite/plugins/express");
+          require("unvite/plugins/web");
+          EOF
+
+      - name: Verify CLI
+        run: |
+          node dist/esm/cli/index.js --help
+          node dist/esm/cli/index.js build --help
