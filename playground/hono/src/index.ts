@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { plugin } from "../../../src/plugins/web/web.plugin.js";
+import { plugin } from "../../../src/plugins/hono/index.js";
 
 const app = new Hono();
 
@@ -9,14 +9,6 @@ app.get("/api/health", (context) => {
   });
 });
 
-app.use("*", async (context, next) => {
-  const response = await plugin(context.req.raw);
-
-  if (response !== undefined) {
-    return response;
-  }
-
-  await next();
-});
+app.use("*", plugin);
 
 export default app;
