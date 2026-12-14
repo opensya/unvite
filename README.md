@@ -80,7 +80,20 @@ export async function fetch(request: Request): Promise<Response> {
 }
 ```
 
-This integration is designed for runtimes and frameworks such as Bun, Deno, and Hono.
+This integration is designed for runtimes and frameworks such as Bun and Deno. For Hono,
+you can use the dedicated integration:
+
+```ts
+import { Hono } from "hono";
+import { plugin } from "unvite/plugins/hono";
+
+const app = new Hono();
+
+app.get("/api/health", (context) => context.json({ status: "ok" }));
+app.use("*", plugin);
+```
+
+Register the plugin after application routes so those routes are evaluated first.
 
 ## Configuration
 
