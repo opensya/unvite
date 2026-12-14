@@ -1,7 +1,8 @@
 # Deno
 
-Deno applications use Unvite's Deno plugin with the native `Deno.serve` API.
-The plugin supports development middleware, production static files, and SSR.
+Deno applications use Unvite's Web plugin with the native `Deno.serve` API.
+The Web plugin supports development middleware, production static files, and
+SSR.
 
 ## Installation
 
@@ -17,7 +18,7 @@ assets.
 ## Register the plugin
 
 ```typescript
-import { close, plugin } from "unvite/plugins/deno";
+import { close, plugin } from "unvite/plugins/web";
 
 const controller = new AbortController();
 
