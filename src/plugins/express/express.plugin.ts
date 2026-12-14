@@ -14,13 +14,24 @@ interface PluginContext {
 
 let contextPromise: Promise<PluginContext> | undefined;
 
+/** Closes Vite and resets the shared context for a future server instance. */
+export async function close(): Promise<void> {
+  await vite.close();
+  contextPromise = undefined;
+}
+
 export function attachServer(server: Server): void {
   vite.attachServer(server);
+
+  // Express exposes the underlying Node server, so its close event can own
+  // Vite's shutdown without requiring application-level cleanup code.
+  server.once("close", () => {
+    void close();
+  });
 }
 
 /**
- * Initialise le contexte du plugin une seule fois.
- * Autorise une nouvelle tentative en cas d'échec.
+ * Initializes the plugin context once and allows retrying after a failure.
  */
 function initialize(): Promise<PluginContext> {
   if (!contextPromise) {
@@ -35,7 +46,7 @@ function initialize(): Promise<PluginContext> {
 }
 
 /**
- * Charge la configuration et prépare le middleware statique.
+ * Loads the Vite configuration and prepares static serving.
  */
 async function createContext(): Promise<PluginContext> {
   await vite.initialize();
