@@ -65,6 +65,8 @@ The configuration is in `.release-it.json`:
 - `@release-it/conventional-changelog` recommends the next version and updates
   `CHANGELOG.md` using the Angular Conventional Commits preset;
 - the npm plugin updates `package.json` and publishes the package;
+- npm versioning uses `--force` because Release It invokes `npm version`, while
+  this repository declares pnpm as its required package manager;
 - the Git plugin creates the release commit and an annotated `v${version}` tag;
 - the GitHub plugin creates the GitHub Release;
 - the `before:init` hook runs all quality checks before a version is changed.

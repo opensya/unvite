@@ -13,6 +13,7 @@
   "npm": {
     "publish": true,
     "publishPackageManager": "npm",
+    "versionArgs": ["--force"],
     "skipChecks": true
   },
   "github": {
