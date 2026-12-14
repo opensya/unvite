@@ -2,7 +2,7 @@ import { defineCommand } from "citty";
 
 export const cli = defineCommand({
   meta: {
-    name: "unvite",
+    name: "unvitejs",
     description: "Universal Vite integration for HTTP servers.",
   },
   subCommands: {

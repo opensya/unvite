@@ -1,12 +1,12 @@
 # NestJS
 
-Unvite integrates with NestJS applications through a middleware compatible with
+Unvite.js integrates with NestJS applications through a middleware compatible with
 Nest's `MiddlewareConsumer`. The current integration targets NestJS applications
 using the default Express adapter.
 
 ## Installation
 
-Install Unvite, Vite, and NestJS:
+Install Unvite.js, Vite, and NestJS:
 
 ```bash
 pnpm add unvitejs vite @nestjs/common @nestjs/core @nestjs/platform-express
@@ -42,12 +42,12 @@ Pass Vite options directly when needed:
 export class AppModule {}
 ```
 
-Unvite delegates to the next NestJS middleware when Vite does not handle the
+Unvite.js delegates to the next NestJS middleware when Vite does not handle the
 request. API controllers and other NestJS routes therefore continue to work.
 
 ## Development
 
-Start the NestJS application normally. Unvite loads the Vite configuration and
+Start the NestJS application normally. Unvite.js loads the Vite configuration and
 serves Vite's development middleware, including HMR:
 
 ```bash
@@ -55,7 +55,7 @@ pnpm exec tsx src/main.ts
 ```
 
 Configure Vite in `vite.config.ts` as usual. For SSR, enable the SSR option in
-the Unvite configuration:
+the Unvite.js configuration:
 
 ```typescript
 import { defineConfig } from "unvitejs";
@@ -67,10 +67,10 @@ export default defineConfig({
 
 ## Production
 
-Build the client, and the server when using SSR, with the Unvite CLI:
+Build the client, and the server when using SSR, with the Unvite.js CLI:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 In production, the middleware serves the generated static assets. When SSR is

@@ -1,6 +1,6 @@
 ---
 title: Configuration
-description: Configure Vite, SSR, and build output in Unvite.
+description: Configure Vite, SSR, and build output in Unvite.js.
 navigation:
   title: Configuration
   icon: i-lucide-settings-2
@@ -8,7 +8,7 @@ navigation:
 
 # Configuration
 
-Unvite accepts the regular Vite configuration plus a small `ssr` extension.
+Unvite.js accepts the regular Vite configuration plus a small `ssr` extension.
 Use `defineConfig` from `unvitejs` in `vite.config.ts`:
 
 ```ts

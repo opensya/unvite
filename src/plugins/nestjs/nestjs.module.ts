@@ -8,7 +8,7 @@ import { UnviteModuleMiddleware } from "./nestjs.middleware.js";
 import type { UnviteModuleOptions } from "./nestjs.options.js";
 import { UnviteService } from "./nestjs.service.js";
 
-/** Native NestJS module that registers and manages the Unvite middleware. */
+/** Native NestJS module that registers and manages the Unvite.js middleware. */
 @Module({})
 export class UnviteModule implements NestModule {
   static forRoot(options: UnviteModuleOptions = {}): DynamicModule {

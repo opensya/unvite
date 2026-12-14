@@ -1,6 +1,6 @@
 ---
 title: CLI
-description: Build client and SSR bundles with the Unvite command line interface.
+description: Build client and SSR bundles with the Unvite.js command line interface.
 navigation:
   title: CLI
   icon: i-lucide-terminal
@@ -8,15 +8,15 @@ navigation:
 
 # CLI
 
-The package is installed as `unvitejs`, but its command line binary is named
-`unvite`.
+The package is installed as `unvitejs`, and its command line binary is named
+`unvitejs`.
 
 ## Build
 
 Build the client application, and the SSR server when SSR is enabled:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 Add it to `package.json`:
@@ -24,9 +24,9 @@ Add it to `package.json`:
 ```json
 {
   "scripts": {
-    "build": "unvite build",
-    "build:client": "unvite build --only-client",
-    "build:server": "unvite build --only-server"
+    "build": "unvitejs build",
+    "build:client": "unvitejs build --only-client",
+    "build:server": "unvitejs build --only-server"
   }
 }
 ```
@@ -34,8 +34,8 @@ Add it to `package.json`:
 ## Build targets
 
 ```bash
-unvite build --only-client
-unvite build --only-server
+unvitejs build --only-client
+unvitejs build --only-server
 ```
 
 `--only-client` builds only the browser bundle. `--only-server` builds only
@@ -54,7 +54,7 @@ the SSR bundle. Do not use both flags together.
 Examples:
 
 ```bash
-unvite build --root apps/web
-unvite build --config config/vite.config.ts
-unvite build --mode staging
+unvitejs build --root apps/web
+unvitejs build --config config/vite.config.ts
+unvitejs build --mode staging
 ```

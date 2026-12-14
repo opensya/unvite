@@ -1,6 +1,6 @@
 # Node.js
 
-Unvite integrates with native Node.js HTTP servers through the Node middleware.
+Unvite.js integrates with native Node.js HTTP servers through the Node middleware.
 It supports Vite development middleware, HMR, production static files, and SSR.
 
 ## Installation
@@ -11,7 +11,7 @@ pnpm add unvitejs vite
 
 ## Register the middleware
 
-Pass each request to `plugin` and provide a fallback for requests that Unvite
+Pass each request to `plugin` and provide a fallback for requests that Unvite.js
 does not handle:
 
 ```typescript
@@ -41,7 +41,7 @@ environment:
 pnpm exec tsx src/index.ts
 ```
 
-Unvite runs Vite in middleware mode and forwards unhandled requests to Vite for
+Unvite.js runs Vite in middleware mode and forwards unhandled requests to Vite for
 transforms, assets, and HMR.
 
 ## SSR
@@ -61,10 +61,10 @@ requests continue to the fallback callback.
 
 ## Production
 
-Build the application with the Unvite CLI:
+Build the application with the Unvite.js CLI:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 The middleware serves the generated static assets. With SSR enabled, HTML

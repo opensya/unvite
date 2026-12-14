@@ -13,7 +13,7 @@ describe("Hono plugin", () => {
     expect(close).toBeTypeOf("function");
   });
 
-  // Hono routes registered before Unvite must keep handling application requests.
+  // Hono routes registered before Unvite.js must keep handling application requests.
   it("preserves Hono application routes", async () => {
     const application = new Hono();
 

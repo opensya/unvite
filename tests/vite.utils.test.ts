@@ -54,11 +54,11 @@ describe("isSSRRequest", () => {
   });
 });
 
-// Verify that Unvite-specific SSR options are separated from Vite's config.
+// Verify that Unvite.js-specific SSR options are separated from Vite's config.
 describe("normalizeConfig", () => {
-  // The public Unvite options must not be forwarded to Vite as native SSR
-  // options, because they control Unvite's runtime and output paths.
-  it("keeps Unvite SSR options out of Vite's SSR configuration", () => {
+  // The public Unvite.js options must not be forwarded to Vite as native SSR
+  // options, because they control Unvite.js's runtime and output paths.
+  it("keeps Unvite.js SSR options out of Vite's SSR configuration", () => {
     const normalized = normalizeConfig({
       root: "/tmp/app",
       ssr: {

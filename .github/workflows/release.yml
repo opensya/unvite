@@ -1,0 +1,167 @@
+name: Release
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+    types:
+      - closed
+
+  workflow_dispatch:
+    inputs:
+      release-type:
+        description: Release version strategy
+        required: true
+        default: recommended
+        type: choice
+        options:
+          - recommended
+          - patch
+          - minor
+          - major
+          - alpha
+          - beta
+          - rc
+          - custom
+      custom-version:
+        description: Exact SemVer, required when release-type is custom
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: release-${{ github.event.pull_request.base.ref || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI before release
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ github.event.pull_request.base.ref || github.ref_name }}
+    permissions:
+      contents: read
+
+  release:
+    name: Release
+    needs: ci
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.merged == true &&
+      (github.event.pull_request.base.ref == 'main' ||
+      github.event.pull_request.base.ref == 'dev'))
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout release branch with history and tags
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref || github.ref_name }}
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.28.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Upgrade npm for Trusted Publishing
+        run: npm install --global 'npm@^11.5.1'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Select release strategy
+        id: strategy
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_RELEASE_TYPE: ${{ inputs.release-type }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref || github.ref_name }}
+        run: |
+          echo "branch=$BASE_BRANCH" >> "$GITHUB_OUTPUT"
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "release_type=${INPUT_RELEASE_TYPE:-recommended}" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_type=recommended" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ "$BASE_BRANCH" = "dev" ]; then
+            echo "channel=prerelease" >> "$GITHUB_OUTPUT"
+          else
+            echo "channel=stable" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Release development prerelease
+        if: >-
+          steps.strategy.outputs.channel == 'prerelease' &&
+          steps.strategy.outputs.release_type == 'recommended'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm exec release-it --ci preminor --preRelease=beta
+
+      - name: Release with recommended version
+        if: >-
+          steps.strategy.outputs.channel == 'stable' &&
+          steps.strategy.outputs.release_type == 'recommended'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm exec release-it --ci
+
+      - name: Release with stable increment
+        if: >-
+          steps.strategy.outputs.channel == 'stable' &&
+          (steps.strategy.outputs.release_type == 'patch' ||
+          steps.strategy.outputs.release_type == 'minor' ||
+          steps.strategy.outputs.release_type == 'major')
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TYPE: ${{ steps.strategy.outputs.release_type }}
+        run: pnpm exec release-it --ci "$RELEASE_TYPE"
+
+      - name: Release with pre-release increment
+        if: >-
+          steps.strategy.outputs.release_type == 'alpha' ||
+          steps.strategy.outputs.release_type == 'beta' ||
+          steps.strategy.outputs.release_type == 'rc'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRE_RELEASE_ID: ${{ steps.strategy.outputs.release_type }}
+        run: pnpm exec release-it --ci preminor --preRelease="$PRE_RELEASE_ID"
+
+      - name: Validate custom version
+        if: >-
+          steps.strategy.outputs.release_type == 'custom' &&
+          steps.strategy.outputs.channel == 'stable'
+        env:
+          CUSTOM_VERSION: ${{ inputs.custom-version }}
+        run: |
+          node --input-type=module <<'EOF'
+          const version = process.env.CUSTOM_VERSION;
+          const semver = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+
+          if (!version || !semver.test(version)) {
+            console.error("custom-version must be a valid SemVer value, for example 1.2.3 or 1.2.3-beta.0");
+            process.exit(1);
+          }
+          EOF
+
+      - name: Release with custom version
+        if: >-
+          steps.strategy.outputs.release_type == 'custom' &&
+          steps.strategy.outputs.channel == 'stable'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CUSTOM_VERSION: ${{ inputs.custom-version }}
+        run: pnpm exec release-it --ci "$CUSTOM_VERSION"

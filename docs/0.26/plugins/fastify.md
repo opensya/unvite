@@ -1,12 +1,12 @@
 # Fastify
 
-Unvite integrates with Fastify through a Fastify plugin. It uses Fastify's
+Unvite.js integrates with Fastify through a Fastify plugin. It uses Fastify's
 request lifecycle, preserves Fastify routes, and automatically closes Vite when
 the Fastify application shuts down.
 
 ## Installation
 
-Install Unvite, Vite, and Fastify:
+Install Unvite.js, Vite, and Fastify:
 
 ```bash
 pnpm add unvitejs vite fastify
@@ -14,7 +14,7 @@ pnpm add unvitejs vite fastify
 
 ## Register the plugin
 
-Register your Fastify routes first, then register the Unvite plugin:
+Register your Fastify routes first, then register the Unvite.js plugin:
 
 ```typescript
 import Fastify from "fastify";
@@ -34,7 +34,7 @@ await app.listen({
 });
 ```
 
-Registering application routes before Unvite allows Fastify handlers to respond
+Registering application routes before Unvite.js allows Fastify handlers to respond
 normally. Requests that are not handled by Fastify are then passed to Vite.
 
 ## Development
@@ -46,7 +46,7 @@ production environment:
 pnpm exec tsx src/index.ts
 ```
 
-Unvite starts Vite in middleware mode and attaches it to Fastify's underlying
+Unvite.js starts Vite in middleware mode and attaches it to Fastify's underlying
 Node.js server. This enables Vite transforms and HMR without starting a second
 HTTP server.
 
@@ -68,10 +68,10 @@ normal not-found behavior.
 
 ## Production
 
-Build the application with the Unvite CLI:
+Build the application with the Unvite.js CLI:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 In production, the plugin serves the generated static assets. With SSR enabled,
@@ -90,7 +90,7 @@ await app.close();
 No additional shutdown handler is required. This releases Vite's development
 server and file-system watchers cleanly.
 
-For advanced integrations that do not use the Fastify plugin lifecycle, Unvite
+For advanced integrations that do not use the Fastify plugin lifecycle, Unvite.js
 also exposes an explicit `close()` function:
 
 ```typescript

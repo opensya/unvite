@@ -1,10 +1,7 @@
-# Contributing to Unvite
+# Contributing to Unvite.js
 
-Thank you for your interest in contributing to Unvite. Unvite is a universal
+Thank you for your interest in contributing to Unvite.js. Unvite.js is a universal
 Vite integration layer for HTTP servers and runtimes.
-
-The project is published on npm as `unvitejs`. The repository and project name
-remain **Unvite**.
 
 ## Before you start
 
@@ -42,7 +39,7 @@ git switch -c feat/my-change
 
 ```text
 src/
-├── cli/                # Unvite command-line interface
+├── cli/                # Unvite.js command-line interface
 ├── http/               # HTTP abstractions and Node/Web adapters
 ├── plugins/            # Server and runtime integrations
 └── vite/               # Vite server, configuration, and build logic
@@ -114,10 +111,10 @@ Installation and import examples must use `unvitejs`:
 import { plugin } from "unvitejs/plugins/node";
 ```
 
-The CLI binary is still named `unvite`:
+The CLI binary is named `unvitejs`:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 Documentation is written in English and uses front matter where appropriate so
@@ -158,7 +155,7 @@ Use the [issue tracker](https://github.com/opensya/unvite/issues). Include:
 
 - the runtime and framework versions;
 - the Node.js, Bun, or Deno version;
-- the Unvite version;
+- the Unvite.js version;
 - a minimal reproduction or repository when possible;
 - the expected and actual behavior;
 - relevant logs or error messages.
@@ -168,5 +165,5 @@ maintainers privately through the repository's security reporting channel.
 
 ## License
 
-By contributing to Unvite, you agree that your contributions will be licensed
+By contributing to Unvite.js, you agree that your contributions will be licensed
 under the [MIT License](./LICENSE).

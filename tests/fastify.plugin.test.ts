@@ -13,7 +13,7 @@ afterEach(async () => {
 });
 
 describe("Fastify plugin", () => {
-  // Routes registered by the application must be handled before Unvite's Vite
+  // Routes registered by the application must be handled before Unvite.js's Vite
   // middleware is given a chance to process the request.
   it("preserves Fastify application routes", async () => {
     const application = Fastify();

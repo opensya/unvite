@@ -1,15 +1,12 @@
-# Unvite
+# Unvite.js
 
 [![CI](https://github.com/opensya/unvite/actions/workflows/ci.yml/badge.svg)](https://github.com/opensya/unvite/actions/workflows/ci.yml)
 
 Universal Vite integration for HTTP servers.
 
-The project is named Unvite and is published on npm as `unvitejs` because the
-`unvite` package name is already reserved.
+Unvite.js integrates Vite into your existing HTTP server without changing your backend architecture or requiring a specific frontend framework.
 
-Unvite integrates Vite into your existing HTTP server without changing your backend architecture or requiring a specific frontend framework.
-
-Bring your own server, choose your frontend framework, and let Unvite handle Vite integration.
+Bring your own server, choose your frontend framework, and let Unvite.js handle Vite integration.
 
 ## Features
 
@@ -31,7 +28,7 @@ pnpm add unvitejs vite
 
 ## Getting started
 
-Unvite provides two universal HTTP integrations: one for Node.js HTTP servers and another for servers using the Web Standard Request and Response APIs.
+Unvite.js provides two universal HTTP integrations: one for Node.js HTTP servers and another for servers using the Web Standard Request and Response APIs.
 
 ### Express
 
@@ -132,7 +129,7 @@ export default defineConfig({
 });
 ```
 
-Unvite supports both client-side applications and server-side rendering.
+Unvite.js supports both client-side applications and server-side rendering.
 
 You can also customize your SSR configuration:
 
@@ -154,17 +151,17 @@ export default defineConfig({
 
 ## CLI
 
-Unvite provides a built-in CLI to build your application.
+Unvite.js provides a built-in CLI to build your application.
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 Build the client or SSR server separately:
 
 ```bash
-unvite build --only-client
-unvite build --only-server
+unvitejs build --only-client
+unvitejs build --only-server
 ```
 
 ### Build options
@@ -178,14 +175,14 @@ unvite build --only-server
 | `--mode`, `-m`   | Specify the build mode           |
 | `--help`, `-h`   | Display help                     |
 
-Add Unvite to your `package.json` scripts:
+Add Unvite.js to your `package.json` scripts:
 
 ```json
 {
   "scripts": {
-    "build": "unvite build",
-    "build:client": "unvite build --only-client",
-    "build:server": "unvite build --only-server"
+    "build": "unvitejs build",
+    "build:client": "unvitejs build --only-client",
+    "build:server": "unvitejs build --only-server"
   }
 }
 ```
@@ -211,7 +208,7 @@ await vite.build({ target: "server" });
 
 ## Development and production
 
-Unvite adapts its behavior to the application environment.
+Unvite.js adapts its behavior to the application environment.
 
 - **Development:** integrates Vite middleware into your HTTP server.
 - **Production:** serves compiled client assets and renders SSR requests when enabled.
