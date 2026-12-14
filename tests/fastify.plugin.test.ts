@@ -1,8 +1,9 @@
 import Fastify from "fastify";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { close, plugin } from "../src/plugins/fastify/index.js";
+import { ViteServer } from "../src/vite/vite.server.js";
 
 const applications: ReturnType<typeof Fastify>[] = [];
 
@@ -31,5 +32,18 @@ describe("Fastify plugin", () => {
 
     expect(response.statusCode).toBe(200);
     expect(response.json()).toEqual({ status: "ok" });
+  });
+
+  // Closing the Fastify application must also release Vite's development server.
+  it("closes Vite when Fastify shuts down", async () => {
+    const application = Fastify();
+    applications.push(application);
+    const closeSpy = vi.spyOn(ViteServer.prototype, "close");
+
+    await application.register(plugin);
+    await application.close();
+
+    expect(closeSpy).toHaveBeenCalledTimes(1);
+    closeSpy.mockRestore();
   });
 });

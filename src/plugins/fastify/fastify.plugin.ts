@@ -16,6 +16,11 @@ interface PluginContext {
 
 let contextPromise: Promise<PluginContext> | undefined;
 
+async function closePlugin(): Promise<void> {
+  await vite.close();
+  contextPromise = undefined;
+}
+
 /**
  * Initializes the shared Vite context once and allows retrying after a failed
  * initialization.
@@ -168,7 +173,7 @@ export const plugin: FastifyPlugin = async (fastify) => {
   }
 
   fastify.addHook("onClose", async () => {
-    await vite.close();
+    await closePlugin();
   });
 };
 
@@ -176,5 +181,5 @@ export const plugin: FastifyPlugin = async (fastify) => {
  * Releases Vite development resources.
  */
 export async function close(): Promise<void> {
-  await vite.close();
+  await closePlugin();
 }
