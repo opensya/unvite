@@ -14,6 +14,7 @@
     "publish": true,
     "publishPackageManager": "npm",
     "versionArgs": ["--force"],
+    "publishArgs": ["--force"],
     "skipChecks": true
   },
   "github": {
