@@ -12,28 +12,34 @@ Install Unvite, Vite, and NestJS:
 pnpm add unvite vite @nestjs/common @nestjs/core @nestjs/platform-express
 ```
 
-## Register the middleware
+## Register the module
 
-Apply `UnviteMiddleware` to the routes that should be able to reach the Vite
-application:
+Import `UnviteModule` once in your root application module:
 
 ```typescript
-import { MiddlewareConsumer, Module } from "@nestjs/common";
-import { UnviteMiddleware } from "unvite/plugins/nestjs";
+import { Module } from "@nestjs/common";
+import { UnviteModule } from "unvite/plugins/nestjs";
 
-@Module({})
-export class AppModule {
-  configure(consumer: MiddlewareConsumer) {
-    consumer.apply(UnviteMiddleware).forRoutes("*");
-  }
-}
+@Module({
+  imports: [UnviteModule.forRoot()],
+})
+export class AppModule {}
 ```
 
-The middleware can be registered globally with `"*"`, or restricted to a
-specific route pattern:
+`forRoot()` automatically registers the middleware globally, connects Vite to
+NestJS's HTTP server for HMR, and closes Vite with the NestJS application.
+
+Pass Vite options directly when needed:
 
 ```typescript
-consumer.apply(UnviteMiddleware).forRoutes("{*path}");
+@Module({
+  imports: [
+    UnviteModule.forRoot({
+      ssr: true,
+    }),
+  ],
+})
+export class AppModule {}
 ```
 
 Unvite delegates to the next NestJS middleware when Vite does not handle the
@@ -71,34 +77,22 @@ In production, the middleware serves the generated static assets. When SSR is
 enabled, HTML requests are rendered by the configured server entry instead of
 falling back to `index.html`.
 
-## Closing Vite
+## Advanced middleware usage
 
-NestJS applications that manage their shutdown lifecycle explicitly can close
-Unvite's Vite server alongside the Nest application:
-
-```typescript
-import { close } from "unvite/plugins/nestjs";
-
-await app.close();
-await close();
-```
-
-This is especially useful during development, where Vite may keep file-system
-watchers and other development resources open.
-
-## Function form
-
-If a middleware class is not needed, the plugin function can be registered
-directly:
+For a custom NestJS middleware chain, use `UnviteMiddleware` or `plugin`
+directly. The automatic module lifecycle management is not used in this mode.
 
 ```typescript
 import { MiddlewareConsumer, Module } from "@nestjs/common";
-import { plugin } from "unvite/plugins/nestjs";
+import { UnviteMiddleware } from "unvite/plugins/nestjs";
 
 @Module({})
 export class AppModule {
   configure(consumer: MiddlewareConsumer) {
-    consumer.apply(plugin).forRoutes("*");
+    consumer.apply(UnviteMiddleware).forRoutes("*");
   }
 }
 ```
+
+When using the advanced form, call `close()` during application shutdown if
+your application creates a custom lifecycle.

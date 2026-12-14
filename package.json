@@ -83,6 +83,7 @@
   },
   "devDependencies": {
     "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
     "@std/http": "jsr:^1",
     "@types/express": "^5.0.6",
     "@types/mime-types": "^3.0.1",
@@ -103,6 +104,7 @@
   },
   "peerDependencies": {
     "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
     "express": "^5.3.0",
     "fastify": "^5.0.0",
     "hono": "^5.0.0",

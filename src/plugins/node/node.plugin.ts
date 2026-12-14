@@ -5,122 +5,123 @@ import { ViteServer } from "../../vite/vite.server.js";
 import { UniversalHttpAdapter } from "../../http/index.js";
 import { isSSRRequest } from "../../vite/vite.utils.js";
 
-import type { NodeMiddleware } from "./node.types.js";
-
-const adapter = new UniversalHttpAdapter();
-const vite = new ViteServer();
-
-interface PluginContext {
-  staticMiddleware?: NodeMiddleware;
-}
-
-let contextPromise: Promise<PluginContext> | undefined;
+import type { InlineConfig } from "../../vite/vite.types.js";
+import type { NodeMiddleware, NodePlugin } from "./node.types.js";
 
 /**
- * Attaches the native HTTP server to Vite for HMR.
- * Must be called before the first request.
+ * Creates an isolated Vite-powered Node middleware.
+ *
+ * Each integration can own its Vite lifecycle and configuration. This is
+ * important for framework integrations such as NestJS, where the application
+ * controls startup and shutdown.
  */
-export function attachServer(server: Server): void {
-  vite.attachServer(server);
-}
+export function createNodePlugin(config: InlineConfig = {}): NodePlugin {
+  const adapter = new UniversalHttpAdapter();
+  const vite = new ViteServer(config);
 
-/**
- * Initializes the plugin once and allows retrying
- * if initialization fails.
- */
-function initialize(): Promise<PluginContext> {
-  if (!contextPromise) {
-    contextPromise = createContext().catch((error) => {
-      contextPromise = undefined;
-
-      throw error;
-    });
+  interface PluginContext {
+    staticMiddleware?: NodeMiddleware;
   }
 
-  return contextPromise;
-}
+  let contextPromise: Promise<PluginContext> | undefined;
 
-/**
- * Loads the Vite configuration and prepares
- * production static file serving.
- */
-async function createContext(): Promise<PluginContext> {
-  await vite.initialize();
-
-  const staticMiddleware = vite.isDev
-    ? undefined
-    : serveStatic(vite.outDir, {
-        index: vite.isSSR ? false : "index.html",
-        redirect: !vite.isSSR,
+  function initialize(): Promise<PluginContext> {
+    if (!contextPromise) {
+      contextPromise = createContext().catch((error) => {
+        contextPromise = undefined;
+        throw error;
       });
-
-  return {
-    staticMiddleware,
-  };
-}
-
-/**
- * Renders requests that were not handled by Vite
- * or the static file middleware.
- */
-const renderMiddleware: NodeMiddleware = async (req, res, next): Promise<void> => {
-  try {
-    if (!vite.isSSR) {
-      next();
-      return;
     }
 
-    const { request, respond } = await adapter.adapt(req, res);
-
-    if (!isSSRRequest(request)) {
-      next();
-      return;
-    }
-
-    const response = await vite.render(request);
-
-    await respond(response);
-  } catch (error) {
-    next(error);
+    return contextPromise;
   }
-};
 
-/**
- * Integrates Vite with a native Node.js HTTP server.
- */
-export const plugin: NodeMiddleware = async (req, res, next): Promise<void> => {
-  try {
-    const { staticMiddleware } = await initialize();
+  async function createContext(): Promise<PluginContext> {
+    await vite.initialize();
 
-    const onUnhandled = (error?: unknown): void => {
-      if (error) {
-        next(error);
+    const staticMiddleware = vite.isDev
+      ? undefined
+      : serveStatic(vite.outDir, {
+          index: vite.isSSR ? false : "index.html",
+          redirect: !vite.isSSR,
+        });
+
+    return { staticMiddleware };
+  }
+
+  const renderMiddleware: NodeMiddleware = async (req, res, next): Promise<void> => {
+    try {
+      if (!vite.isSSR) {
+        next();
         return;
       }
 
-      void renderMiddleware(req, res, next);
-    };
+      const { request, respond } = await adapter.adapt(req, res);
 
-    if (staticMiddleware) {
-      await staticMiddleware(req, res, onUnhandled);
-      return;
+      if (!isSSRRequest(request)) {
+        next();
+        return;
+      }
+
+      const response = await vite.render(request);
+      await respond(response);
+    } catch (error) {
+      next(error);
     }
+  };
 
-    const server = await vite.getServer();
+  const middleware: NodeMiddleware = async (req, res, next): Promise<void> => {
+    try {
+      const { staticMiddleware } = await initialize();
 
-    if (!server) {
-      throw new Error("Vite development server is unavailable.");
+      const onUnhandled = (error?: unknown): void => {
+        if (error) {
+          next(error);
+          return;
+        }
+
+        void renderMiddleware(req, res, next);
+      };
+
+      if (staticMiddleware) {
+        await staticMiddleware(req, res, onUnhandled);
+        return;
+      }
+
+      const server = await vite.getServer();
+
+      if (!server) {
+        throw new Error("Vite development server is unavailable.");
+      }
+
+      server.middlewares(req, res, onUnhandled);
+    } catch (error) {
+      next(error);
     }
+  };
 
-    server.middlewares(req, res, onUnhandled);
-  } catch (error) {
-    next(error);
-  }
-};
+  return {
+    middleware,
+    attachServer(server: Server): void {
+      vite.attachServer(server);
+    },
+    close(): Promise<void> {
+      return vite.close();
+    },
+  };
+}
 
-/**
- * Releases Vite development resources.
- */
-export async function close(): Promise<void> {
-  await vite.close();
+const defaultPlugin = createNodePlugin();
+
+/** Integrates Vite with a native Node.js HTTP server. */
+export const plugin: NodeMiddleware = defaultPlugin.middleware;
+
+/** Attaches the default plugin to a native HTTP server for HMR. */
+export function attachServer(server: Server): void {
+  defaultPlugin.attachServer(server);
+}
+
+/** Releases resources owned by the default Node integration. */
+export function close(): Promise<void> {
+  return defaultPlugin.close();
 }

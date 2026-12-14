@@ -73,19 +73,17 @@ pnpm add @nestjs/common
 ```
 
 ```typescript
-import { MiddlewareConsumer, Module } from "@nestjs/common";
-import { UnviteMiddleware } from "unvite/plugins/nestjs";
+import { Module } from "@nestjs/common";
+import { UnviteModule } from "unvite/plugins/nestjs";
 
-@Module({})
-export class AppModule {
-  configure(consumer: MiddlewareConsumer) {
-    consumer.apply(UnviteMiddleware).forRoutes("*");
-  }
-}
+@Module({
+  imports: [UnviteModule.forRoot()],
+})
+export class AppModule {}
 ```
 
-Register it after your application routes when you use a custom middleware
-chain, so Nest handlers get the first chance to respond.
+Use `UnviteMiddleware` directly with `MiddlewareConsumer` only when you need a
+custom middleware chain.
 
 ### Web Standard
 
