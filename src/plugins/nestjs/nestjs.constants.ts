@@ -1,0 +1,1 @@
+export const UNVITE_MODULE_OPTIONS = Symbol("UNVITE_MODULE_OPTIONS");

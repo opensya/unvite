@@ -9,3 +9,4 @@ packages:
   - ./playground/fastify
   - ./playground/hono
   - ./playground/node
+  - ./playground/nestjs

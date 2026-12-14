@@ -7,6 +7,7 @@ export default defineConfig({
     "src/plugins/express/index.ts",
     "src/plugins/fastify/index.ts",
     "src/plugins/hono/index.ts",
+    "src/plugins/nestjs/index.ts",
     "src/plugins/node/index.ts",
     "src/plugins/web/index.ts",
   ],
