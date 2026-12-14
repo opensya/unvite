@@ -9,7 +9,7 @@ using the default Express adapter.
 Install Unvite, Vite, and NestJS:
 
 ```bash
-pnpm add unvite vite @nestjs/common @nestjs/core @nestjs/platform-express
+pnpm add unvitejs vite @nestjs/common @nestjs/core @nestjs/platform-express
 ```
 
 ## Register the module
@@ -18,7 +18,7 @@ Import `UnviteModule` once in your root application module:
 
 ```typescript
 import { Module } from "@nestjs/common";
-import { UnviteModule } from "unvite/plugins/nestjs";
+import { UnviteModule } from "unvitejs/plugins/nestjs";
 
 @Module({
   imports: [UnviteModule.forRoot()],
@@ -58,7 +58,7 @@ Configure Vite in `vite.config.ts` as usual. For SSR, enable the SSR option in
 the Unvite configuration:
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: true,
@@ -84,7 +84,7 @@ directly. The automatic module lifecycle management is not used in this mode.
 
 ```typescript
 import { MiddlewareConsumer, Module } from "@nestjs/common";
-import { UnviteMiddleware } from "unvite/plugins/nestjs";
+import { UnviteMiddleware } from "unvitejs/plugins/nestjs";
 
 @Module({})
 export class AppModule {

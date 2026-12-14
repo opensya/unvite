@@ -4,6 +4,9 @@
 
 Universal Vite integration for HTTP servers.
 
+The project is named Unvite and is published on npm as `unvitejs` because the
+`unvite` package name is already reserved.
+
 Unvite integrates Vite into your existing HTTP server without changing your backend architecture or requiring a specific frontend framework.
 
 Bring your own server, choose your frontend framework, and let Unvite handle Vite integration.
@@ -23,7 +26,7 @@ Bring your own server, choose your frontend framework, and let Unvite handle Vit
 ## Installation
 
 ```bash
-pnpm add unvite vite
+pnpm add unvitejs vite
 ```
 
 ## Getting started
@@ -38,7 +41,7 @@ pnpm add express
 
 ```typescript
 import express from "express";
-import { plugin } from "unvite/plugins/express";
+import { plugin } from "unvitejs/plugins/express";
 
 const app = express();
 
@@ -51,7 +54,7 @@ app.listen(3000);
 
 ```typescript
 import { createServer } from "node:http";
-import { plugin } from "unvite/plugins/node";
+import { plugin } from "unvitejs/plugins/node";
 
 const server = createServer((req, res) => {
   void plugin(req, res, (error) => {
@@ -74,7 +77,7 @@ pnpm add @nestjs/common
 
 ```typescript
 import { Module } from "@nestjs/common";
-import { UnviteModule } from "unvite/plugins/nestjs";
+import { UnviteModule } from "unvitejs/plugins/nestjs";
 
 @Module({
   imports: [UnviteModule.forRoot()],
@@ -90,7 +93,7 @@ custom middleware chain.
 For HTTP servers using the standard `Request` and `Response` interfaces.
 
 ```typescript
-import { plugin } from "unvite/plugins/web";
+import { plugin } from "unvitejs/plugins/web";
 
 export async function fetch(request: Request): Promise<Response> {
   return (
@@ -107,7 +110,7 @@ you can use the dedicated integration:
 
 ```ts
 import { Hono } from "hono";
-import { plugin } from "unvite/plugins/hono";
+import { plugin } from "unvitejs/plugins/hono";
 
 const app = new Hono();
 
@@ -122,7 +125,7 @@ Register the plugin after application routes so those routes are evaluated first
 Configure your application through `vite.config.ts`.
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: true,
@@ -134,7 +137,7 @@ Unvite supports both client-side applications and server-side rendering.
 You can also customize your SSR configuration:
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: {
@@ -192,7 +195,7 @@ Add Unvite to your `package.json` scripts:
 You can also build your application programmatically without using the CLI.
 
 ```typescript
-import { ViteServer } from "unvite";
+import { ViteServer } from "unvitejs";
 
 const vite = new ViteServer();
 

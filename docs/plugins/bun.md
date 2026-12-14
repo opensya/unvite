@@ -6,13 +6,13 @@ Use Unvite's Web plugin to integrate Vite with Bun.
 ## Installation
 
 ```bash
-bun add unvite vite
+bun add unvitejs vite
 ```
 
 ## Register the plugin
 
 ```typescript
-import { close, plugin } from "unvite/plugins/web";
+import { close, plugin } from "unvitejs/plugins/web";
 
 const handler = async (request: Request): Promise<Response> => {
   return (
@@ -46,7 +46,7 @@ unvite build
 Enable SSR in `vite.config.ts` when the application has a server entry:
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: true,
