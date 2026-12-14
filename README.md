@@ -63,6 +63,30 @@ const server = createServer((req, res) => {
 server.listen(3000);
 ```
 
+### NestJS
+
+NestJS applications using the Express adapter can register the middleware class
+with `MiddlewareConsumer`:
+
+```bash
+pnpm add @nestjs/common
+```
+
+```typescript
+import { MiddlewareConsumer, Module } from "@nestjs/common";
+import { UnviteMiddleware } from "unvite/plugins/nestjs";
+
+@Module({})
+export class AppModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(UnviteMiddleware).forRoutes("*");
+  }
+}
+```
+
+Register it after your application routes when you use a custom middleware
+chain, so Nest handlers get the first chance to respond.
+
 ### Web Standard
 
 For HTTP servers using the standard `Request` and `Response` interfaces.
