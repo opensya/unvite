@@ -6,4 +6,5 @@ minimumReleaseAgeExclude:
 
 packages:
   - ./playground/express
+  - ./playground/fastify
   - ./playground/node

@@ -1,0 +1,100 @@
+# Fastify
+
+Unvite integrates with Fastify through a Fastify plugin. It uses Fastify's
+request lifecycle, preserves Fastify routes, and automatically closes Vite when
+the Fastify application shuts down.
+
+## Installation
+
+Install Unvite, Vite, and Fastify:
+
+```bash
+pnpm add unvite vite fastify
+```
+
+## Register the plugin
+
+Register your Fastify routes first, then register the Unvite plugin:
+
+```typescript
+import Fastify from "fastify";
+import { plugin } from "unvite/plugins/fastify";
+
+const app = Fastify({ logger: true });
+
+app.get("/api/health", async () => ({
+  status: "ok",
+}));
+
+await app.register(plugin);
+
+await app.listen({
+  host: "127.0.0.1",
+  port: 3000,
+});
+```
+
+Registering application routes before Unvite allows Fastify handlers to respond
+normally. Requests that are not handled by Fastify are then passed to Vite.
+
+## Development
+
+Start the Fastify application with `NODE_ENV=development` or without a
+production environment:
+
+```bash
+pnpm exec tsx src/index.ts
+```
+
+Unvite starts Vite in middleware mode and attaches it to Fastify's underlying
+Node.js server. This enables Vite transforms and HMR without starting a second
+HTTP server.
+
+## SSR
+
+Enable SSR in `vite.config.ts`:
+
+```typescript
+import { defineConfig } from "unvite";
+
+export default defineConfig({
+  ssr: true,
+});
+```
+
+When SSR is enabled, unmatched HTML requests are rendered by the configured
+server entry. API requests and non-HTML requests continue through Fastify's
+normal not-found behavior.
+
+## Production
+
+Build the application with the Unvite CLI:
+
+```bash
+unvite build
+```
+
+In production, the plugin serves the generated static assets. With SSR enabled,
+it renders HTML through the server entry instead of serving `index.html`
+directly.
+
+## Graceful shutdown
+
+The plugin registers a Fastify `onClose` hook. Calling `app.close()` therefore
+closes Vite automatically:
+
+```typescript
+await app.close();
+```
+
+No additional shutdown handler is required. This releases Vite's development
+server and file-system watchers cleanly.
+
+For advanced integrations that do not use the Fastify plugin lifecycle, Unvite
+also exposes an explicit `close()` function:
+
+```typescript
+import { close } from "unvite/plugins/fastify";
+
+await close();
+```
