@@ -67,6 +67,7 @@ The configuration is in `.release-it.json`:
 - the npm plugin updates `package.json` and publishes the package;
 - npm versioning uses `--force` because Release It invokes `npm version`, while
   this repository declares pnpm as its required package manager;
+- npm publishing also uses `--force` for the same npm 11 `devEngines` check;
 - the Git plugin creates the release commit and an annotated `v${version}` tag;
 - the GitHub plugin creates the GitHub Release;
 - the `before:init` hook runs all quality checks before a version is changed.
