@@ -5,6 +5,7 @@ export default defineConfig({
     "src/index.ts",
     "src/cli/index.ts",
     "src/plugins/express/index.ts",
+    "src/plugins/fastify/index.ts",
     "src/plugins/node/index.ts",
     "src/plugins/web/index.ts",
   ],
