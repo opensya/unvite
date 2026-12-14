@@ -8,6 +8,11 @@ afterEach(async () => {
 });
 
 describe("Hono plugin", () => {
+  // Hono runtimes own the server lifecycle, so the integration exposes an explicit close API.
+  it("exposes a shutdown function", () => {
+    expect(close).toBeTypeOf("function");
+  });
+
   // Hono routes registered before Unvite must keep handling application requests.
   it("preserves Hono application routes", async () => {
     const application = new Hono();
