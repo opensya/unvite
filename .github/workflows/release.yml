@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+      - dev
     types:
       - closed
 
@@ -33,7 +34,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: release-main
+  group: release-${{ github.event.pull_request.base.ref || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -43,14 +44,15 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'pull_request' &&
       github.event.pull_request.merged == true &&
-      github.event.pull_request.base.ref == 'main')
+      (github.event.pull_request.base.ref == 'main' ||
+      github.event.pull_request.base.ref == 'dev'))
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout main with history and tags
+      - name: Checkout release branch with history and tags
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.base.ref || github.ref_name }}
           fetch-depth: 0
           fetch-tags: true
 
@@ -76,24 +78,44 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_RELEASE_TYPE: ${{ inputs.release-type }}
+          BASE_BRANCH: ${{ github.event.pull_request.base.ref || github.ref_name }}
         run: |
+          echo "branch=$BASE_BRANCH" >> "$GITHUB_OUTPUT"
+
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "release_type=${INPUT_RELEASE_TYPE:-recommended}" >> "$GITHUB_OUTPUT"
           else
             echo "release_type=recommended" >> "$GITHUB_OUTPUT"
           fi
 
+          if [ "$BASE_BRANCH" = "dev" ]; then
+            echo "channel=prerelease" >> "$GITHUB_OUTPUT"
+          else
+            echo "channel=stable" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Release development prerelease
+        if: >-
+          steps.strategy.outputs.channel == 'prerelease' &&
+          steps.strategy.outputs.release_type == 'recommended'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm exec release-it --ci preminor --preRelease=beta
+
       - name: Release with recommended version
-        if: steps.strategy.outputs.release_type == 'recommended'
+        if: >-
+          steps.strategy.outputs.channel == 'stable' &&
+          steps.strategy.outputs.release_type == 'recommended'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm exec release-it --ci
 
       - name: Release with stable increment
         if: >-
-          steps.strategy.outputs.release_type == 'patch' ||
+          steps.strategy.outputs.channel == 'stable' &&
+          (steps.strategy.outputs.release_type == 'patch' ||
           steps.strategy.outputs.release_type == 'minor' ||
-          steps.strategy.outputs.release_type == 'major'
+          steps.strategy.outputs.release_type == 'major')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TYPE: ${{ steps.strategy.outputs.release_type }}
@@ -110,7 +132,9 @@ jobs:
         run: pnpm exec release-it --ci preminor --preRelease="$PRE_RELEASE_ID"
 
       - name: Validate custom version
-        if: steps.strategy.outputs.release_type == 'custom'
+        if: >-
+          steps.strategy.outputs.release_type == 'custom' &&
+          steps.strategy.outputs.channel == 'stable'
         env:
           CUSTOM_VERSION: ${{ inputs.custom-version }}
         run: |
@@ -125,7 +149,9 @@ jobs:
           EOF
 
       - name: Release with custom version
-        if: steps.strategy.outputs.release_type == 'custom'
+        if: >-
+          steps.strategy.outputs.release_type == 'custom' &&
+          steps.strategy.outputs.channel == 'stable'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CUSTOM_VERSION: ${{ inputs.custom-version }}

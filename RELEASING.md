@@ -13,32 +13,36 @@ points that use the same Release It configuration:
 ### Automatic release after a merged pull request
 
 The workflow listens only to `pull_request` with the `closed` activity type and
-the `main` branch filter. The release job also checks all of the following:
+the `main` and `dev` branch filters. The release job also checks that the pull
+request was merged into one of those branches.
 
 ```yaml
 github.event.pull_request.merged == true
-github.event.pull_request.base.ref == 'main'
+github.event.pull_request.base.ref == 'main' ||
+github.event.pull_request.base.ref == 'dev'
 ```
 
 Therefore:
 
-- a merged pull request into `main` can start a release;
+- a merged pull request into `main` starts a stable release;
+- a merged pull request into `dev` starts a `beta` pre-release;
 - a closed but unmerged pull request cannot start a release;
-- a direct push to `main` cannot start a release;
+- a direct push to `main` or `dev` cannot start a release;
 - a merge into another branch cannot start a release;
 - the release commit pushed by Release It cannot start another release.
 
-The workflow checks out `main` with its complete history and tags. This is
-required by the conventional changelog plugin to find the previous release and
-calculate the next version.
+The workflow checks out the target branch with its complete history and tags.
+This is required by the conventional changelog plugin to find the previous
+release and calculate the next version.
 
 If the commits since the previous release do not produce a recommended SemVer
 increment, Release It exits without publishing. `git.requireCommits` also
 prevents an empty release after a release run has already consumed the commits.
 
-Runs use the `release-main` concurrency group with cancellation disabled. A
-second merged pull request waits for the first release to finish and then
-checks out the latest `main`, preventing concurrent or duplicate releases.
+Runs use a branch-specific concurrency group with cancellation disabled. A
+second merged pull request waits for the first release on that branch to finish
+and then checks out the latest branch, preventing concurrent or duplicate
+releases.
 
 ### Manual release
 
@@ -131,7 +135,7 @@ GitHub Actions workflow rather than from a developer workstation:
 pnpm run release
 ```
 
-The real command requires a clean `main` branch with an upstream remote. It
+The real command requires a clean `main` or `dev` branch with an upstream remote. It
 creates the release commit and tag, pushes them, publishes `unvitejs`, and
 creates the GitHub Release.
 
@@ -205,7 +209,7 @@ that it has publish permission before enabling the first release.
 Release It needs to push the release commit and tag and to create a GitHub
 Release. The repository's branch protection must therefore allow the GitHub
 Actions token, or an appropriate release environment/bypass rule, to perform
-the release operation on `main`.
+the release operation on `main` and `dev`.
 
 Do not disable branch protection to fix a release failure. If direct pushes to
 `main` are forbidden, choose one of these repository-level solutions:
@@ -228,8 +232,9 @@ release-it preminor --preRelease=beta
 release-it preminor --preRelease=rc
 ```
 
-These produce versions such as `0.27.0-beta.0` and publish them under the
-matching dist-tag. Users can install them explicitly:
+Merging into `dev` produces versions such as `0.27.0-beta.0` and publishes them
+under the `beta` dist-tag. The manual `alpha`, `beta`, and `rc` options publish
+under their matching dist-tags. Users can install them explicitly:
 
 ```bash
 pnpm add unvitejs@beta

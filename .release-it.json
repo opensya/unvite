@@ -1,7 +1,7 @@
 {
   "git": {
     "requireCleanWorkingDir": true,
-    "requireBranch": "main",
+    "requireBranch": ["main", "dev"],
     "requireUpstream": true,
     "requireCommits": true,
     "requireCommitsFail": true,
