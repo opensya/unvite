@@ -65,6 +65,8 @@ The configuration is in `.release-it.json`:
 - `@release-it/conventional-changelog` recommends the next version and updates
   `CHANGELOG.md` using the Angular Conventional Commits preset;
 - the npm plugin updates `package.json` and publishes the package;
+- npm versioning uses `--force` because Release It invokes `npm version`, while
+  this repository declares pnpm as its required package manager;
 - the Git plugin creates the release commit and an annotated `v${version}` tag;
 - the GitHub plugin creates the GitHub Release;
 - the `before:init` hook runs all quality checks before a version is changed.
@@ -77,6 +79,22 @@ chore: release v1.2.3
 
 Release It publishes the package only after the checks, build, and package
 dry-run have passed.
+
+## Release approval
+
+The release job uses the protected GitHub environment named `release`. The CI
+job must pass first, then GitHub pauses the release job until an authorized
+reviewer approves it.
+
+Configure the approval rule in **Settings → Environments → release**:
+
+1. Create an environment named `release`.
+2. Add the maintainers who are allowed to approve releases as required
+   reviewers.
+3. Optionally restrict the environment to the `main` and `dev` branches.
+
+Without this environment configuration, GitHub will not request approval
+before running the release job.
 
 ## Conventional Commits
 
