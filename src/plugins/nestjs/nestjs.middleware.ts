@@ -2,7 +2,7 @@ import type { NestMiddleware } from "@nestjs/common";
 
 import { UnviteService } from "./nestjs.service.js";
 
-/** Connects NestJS requests to the Vite instance owned by UnviteService. */
+/** Connects NestJS requests to the Vite instance owned by Unvite.js. */
 export class UnviteModuleMiddleware implements NestMiddleware {
   constructor(private readonly service: UnviteService) {}
 

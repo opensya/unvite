@@ -1,12 +1,12 @@
 # Deno
 
-Deno applications use Unvite's Web plugin with the native `Deno.serve` API.
+Deno applications use Unvite.js's Web plugin with the native `Deno.serve` API.
 The Web plugin supports development middleware, production static files, and
 SSR.
 
 ## Installation
 
-Add Unvite and Vite to the Deno project. With a `package.json`, use:
+Add Unvite.js and Vite to the Deno project. With a `package.json`, use:
 
 ```bash
 deno add npm:unvitejs npm:vite
@@ -48,11 +48,11 @@ Run the application with Deno:
 deno run --allow-net --allow-read --allow-env src/main.ts
 ```
 
-In development, Unvite forwards requests to Vite and enables HMR. In
+In development, Unvite.js forwards requests to Vite and enables HMR. In
 production, it serves the generated static assets. Build with:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 Enable SSR in `vite.config.ts` when the application has a server entry:

@@ -1,15 +1,15 @@
 # Hono
 
-Unvite integrates with Hono through a middleware compatible with Hono's Web
+Unvite.js integrates with Hono through a middleware compatible with Hono's Web
 Standard request and response APIs.
 
 Hono applications are request handlers rather than HTTP server instances. The
-runtime that starts the server owns the shutdown lifecycle, so Unvite exposes a
+runtime that starts the server owns the shutdown lifecycle, so Unvite.js exposes a
 `close()` function that must be called when that runtime stops.
 
 ## Installation
 
-Install Unvite, Vite, and Hono:
+Install Unvite.js, Vite, and Hono:
 
 ```bash
 pnpm add unvitejs vite hono
@@ -17,7 +17,7 @@ pnpm add unvitejs vite hono
 
 ## Register the plugin
 
-Register application routes before the Unvite middleware:
+Register application routes before the Unvite.js middleware:
 
 ```typescript
 import { Hono } from "hono";
@@ -80,10 +80,10 @@ criteria continue through Hono's middleware chain.
 
 ## Production
 
-Build the application with the Unvite CLI:
+Build the application with the Unvite.js CLI:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 In production, the plugin serves generated static assets. With SSR enabled, it

@@ -64,19 +64,25 @@ jobs:
       - name: Verify ESM exports
         run: |
           node --input-type=module <<'EOF'
-          await import("unvite");
-          await import("unvite/plugins/node");
-          await import("unvite/plugins/express");
-          await import("unvite/plugins/web");
+          await import("unvitejs");
+          await import("unvitejs/plugins/node");
+          await import("unvitejs/plugins/express");
+          await import("unvitejs/plugins/fastify");
+          await import("unvitejs/plugins/hono");
+          await import("unvitejs/plugins/nestjs");
+          await import("unvitejs/plugins/web");
           EOF
 
       - name: Verify CommonJS exports
         run: |
           node <<'EOF'
-          require("unvite");
-          require("unvite/plugins/node");
-          require("unvite/plugins/express");
-          require("unvite/plugins/web");
+          require("unvitejs");
+          require("unvitejs/plugins/node");
+          require("unvitejs/plugins/express");
+          require("unvitejs/plugins/fastify");
+          require("unvitejs/plugins/hono");
+          require("unvitejs/plugins/nestjs");
+          require("unvitejs/plugins/web");
           EOF
 
       - name: Verify CLI

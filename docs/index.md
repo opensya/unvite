@@ -1,21 +1,19 @@
 ---
-title: Unvite
+title: Unvite.js
 description: Integrate Vite into any HTTP server without changing your backend architecture.
 navigation:
   title: Introduction
   icon: i-lucide-house
 ---
 
-# Unvite
+# Unvite.js
 
-Unvite connects [Vite](https://vite.dev/) to an existing HTTP server. It gives
+Unvite.js connects [Vite](https://vite.dev/) to an existing HTTP server. It gives
 you Vite development features, HMR, production assets, and optional SSR while
 letting your backend keep its own routing and lifecycle.
 
-Unvite is the project name. The package is published as **`unvitejs`** because
-the `unvite` package name is already reserved on npm.
 
-## What Unvite does
+## What Unvite.js does
 
 - Adds Vite middleware to an existing HTTP server.
 - Preserves routes handled by your backend framework.
@@ -46,7 +44,7 @@ pnpm add unvitejs vite
 ```
 
 Then register the integration that matches your server. For example, an
-Express application can use the Unvite middleware as a normal Express
+Express application can use the Unvite.js middleware as a normal Express
 middleware:
 
 ```ts
@@ -68,17 +66,17 @@ const server = app.listen(3000, () => {
 attachServer(server);
 ```
 
-Application routes are registered before Unvite. Requests that are not handled
+Application routes are registered before Unvite.js. Requests that are not handled
 by the backend are then passed to Vite.
 
 ## Next steps
 
 - [Get started](/getting-started)
-- [Configure Unvite](/configuration)
+- [Configure Unvite.js](/configuration)
 - [Use the CLI](/cli)
 - [Choose a server integration](/plugins/express)
 
 ## Community
 
-Unvite is open source and developed by [Opensya](https://opensya.com/). Report
+Unvite.js is open source and developed by [Opensya](https://opensya.com/). Report
 bugs and suggest improvements on [GitHub](https://github.com/opensya/unvite).

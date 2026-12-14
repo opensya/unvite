@@ -12,7 +12,7 @@ describe("HTTP guards", () => {
   });
 
   // Node request and response objects are detected using the small subset of
-  // stream and response methods that Unvite actually needs.
+  // stream and response methods that Unvite.js actually needs.
   it("recognizes Node request and response shapes", () => {
     const request = {
       method: "GET",

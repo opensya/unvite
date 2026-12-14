@@ -136,7 +136,7 @@ export class ViteServer {
     return createServer({
       ...config,
 
-      // The configuration has already been loaded and merged by Unvite.
+      // The configuration has already been loaded and merged by Unvite.js.
       // Disabling configFile prevents Vite from loading it a second time.
       configFile: false,
 

@@ -1,11 +1,11 @@
 # Express
 
-Unvite integrates with Express through a standard Express middleware. It
+Unvite.js integrates with Express through a standard Express middleware. It
 supports Vite development middleware, HMR, production static files, and SSR.
 
 ## Installation
 
-Install Unvite, Vite, and Express:
+Install Unvite.js, Vite, and Express:
 
 ```bash
 pnpm add unvitejs vite express
@@ -13,7 +13,7 @@ pnpm add unvitejs vite express
 
 ## Register the middleware
 
-Register application routes before the Unvite middleware so Express handlers
+Register application routes before the Unvite.js middleware so Express handlers
 can respond first:
 
 ```typescript
@@ -47,7 +47,7 @@ Start the Express application normally:
 pnpm exec tsx src/index.ts
 ```
 
-In development, Unvite runs Vite in middleware mode. Requests not handled by
+In development, Unvite.js runs Vite in middleware mode. Requests not handled by
 Express are forwarded to Vite for transforms, assets, and HMR.
 
 ## SSR
@@ -68,10 +68,10 @@ chain.
 
 ## Production
 
-Build the application with the Unvite CLI:
+Build the application with the Unvite.js CLI:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 In production, the middleware serves generated static assets. With SSR enabled,

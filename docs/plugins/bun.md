@@ -1,7 +1,7 @@
 # Bun
 
 Bun serves Hono and other Web Standard applications through a `fetch` handler.
-Use Unvite's Web plugin to integrate Vite with Bun.
+Use Unvite.js's Web plugin to integrate Vite with Bun.
 
 ## Installation
 
@@ -40,7 +40,7 @@ In development, the plugin forwards requests to Vite's middleware and supports
 HMR. In production, it serves generated static assets. Build with:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 Enable SSR in `vite.config.ts` when the application has a server entry:

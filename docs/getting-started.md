@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install Unvite and connect Vite to your HTTP server.
+description: Install Unvite.js and connect Vite to your HTTP server.
 navigation:
   title: Getting started
   icon: i-lucide-rocket
@@ -32,7 +32,7 @@ framework-specific dependencies out of integrations that you do not use.
 ## Development flow
 
 1. Create or keep your existing HTTP server.
-2. Register the Unvite integration after your application routes when the
+2. Register the Unvite.js integration after your application routes when the
    framework uses ordered middleware.
 3. Start the server in development mode.
 4. Open the application in a browser. Vite handles frontend assets and HMR;
@@ -72,15 +72,15 @@ export default defineConfig({
 });
 ```
 
-Without SSR, Unvite serves the client application and static assets. With SSR
-enabled, it also loads the server entry configured by Unvite.
+Without SSR, Unvite.js serves the client application and static assets. With SSR
+enabled, it also loads the server entry configured by Unvite.js.
 
 ## Production flow
 
-Build the application with the Unvite CLI:
+Build the application with the Unvite.js CLI:
 
 ```bash
-unvite build
+unvitejs build
 ```
 
 Start your HTTP server with `NODE_ENV=production`. The selected integration

@@ -2,4 +2,4 @@ import { createConsola } from "consola";
 
 export const logger = createConsola({
   level: 3,
-}).withTag("unvite");
+}).withTag("unvitejs");
