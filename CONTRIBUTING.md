@@ -3,7 +3,6 @@
 Thank you for your interest in contributing to Unvite.js. Unvite.js is a universal
 Vite integration layer for HTTP servers and runtimes.
 
-
 ## Before you start
 
 - Check the existing [issues](https://github.com/opensya/unvite/issues) and

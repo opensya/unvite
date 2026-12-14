@@ -12,7 +12,6 @@ Unvite.js connects [Vite](https://vite.dev/) to an existing HTTP server. It give
 you Vite development features, HMR, production assets, and optional SSR while
 letting your backend keep its own routing and lifecycle.
 
-
 ## What Unvite.js does
 
 - Adds Vite middleware to an existing HTTP server.

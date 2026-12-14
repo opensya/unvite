@@ -4,7 +4,6 @@
 
 Universal Vite integration for HTTP servers.
 
-
 Unvite.js integrates Vite into your existing HTTP server without changing your backend architecture or requiring a specific frontend framework.
 
 Bring your own server, choose your frontend framework, and let Unvite.js handle Vite integration.
