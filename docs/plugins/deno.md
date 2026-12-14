@@ -9,16 +9,16 @@ SSR.
 Add Unvite and Vite to the Deno project. With a `package.json`, use:
 
 ```bash
-deno add npm:unvite npm:vite
+deno add npm:unvitejs npm:vite
 ```
 
-The Deno plugin also uses the standard library HTTP file server for production
-assets.
+The Web plugin uses the standard Web `Request` and `Response` APIs, which are
+available natively in Deno.
 
 ## Register the plugin
 
 ```typescript
-import { close, plugin } from "unvite/plugins/web";
+import { close, plugin } from "unvitejs/plugins/web";
 
 const controller = new AbortController();
 
@@ -58,7 +58,7 @@ unvite build
 Enable SSR in `vite.config.ts` when the application has a server entry:
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: true,

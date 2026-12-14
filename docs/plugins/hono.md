@@ -12,7 +12,7 @@ runtime that starts the server owns the shutdown lifecycle, so Unvite exposes a
 Install Unvite, Vite, and Hono:
 
 ```bash
-pnpm add unvite vite hono
+pnpm add unvitejs vite hono
 ```
 
 ## Register the plugin
@@ -21,7 +21,7 @@ Register application routes before the Unvite middleware:
 
 ```typescript
 import { Hono } from "hono";
-import { plugin } from "unvite/plugins/hono";
+import { plugin } from "unvitejs/plugins/hono";
 
 const app = new Hono();
 
@@ -45,7 +45,7 @@ For Bun, a complete entry point looks like this:
 
 ```typescript
 import { Hono } from "hono";
-import { close, plugin } from "unvite/plugins/hono";
+import { close, plugin } from "unvitejs/plugins/hono";
 
 const app = new Hono();
 
@@ -67,7 +67,7 @@ process.on("SIGTERM", async () => {
 Enable SSR in `vite.config.ts`:
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: true,
@@ -95,7 +95,7 @@ Because Hono does not own the underlying server, call `close()` from the
 runtime's shutdown handler after stopping the HTTP server:
 
 ```typescript
-import { close } from "unvite/plugins/hono";
+import { close } from "unvitejs/plugins/hono";
 
 await close();
 ```

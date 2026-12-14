@@ -8,7 +8,7 @@ supports Vite development middleware, HMR, production static files, and SSR.
 Install Unvite, Vite, and Express:
 
 ```bash
-pnpm add unvite vite express
+pnpm add unvitejs vite express
 ```
 
 ## Register the middleware
@@ -18,7 +18,7 @@ can respond first:
 
 ```typescript
 import express from "express";
-import { attachServer, plugin } from "unvite/plugins/express";
+import { attachServer, plugin } from "unvitejs/plugins/express";
 
 const app = express();
 
@@ -55,7 +55,7 @@ Express are forwarded to Vite for transforms, assets, and HMR.
 Enable SSR in `vite.config.ts`:
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: true,
@@ -101,7 +101,7 @@ For advanced integrations that do not call `attachServer()`, use the explicit
 `close()` export after stopping the HTTP server:
 
 ```typescript
-import { close } from "unvite/plugins/express";
+import { close } from "unvitejs/plugins/express";
 
 await close();
 ```

@@ -9,7 +9,7 @@ the Fastify application shuts down.
 Install Unvite, Vite, and Fastify:
 
 ```bash
-pnpm add unvite vite fastify
+pnpm add unvitejs vite fastify
 ```
 
 ## Register the plugin
@@ -18,7 +18,7 @@ Register your Fastify routes first, then register the Unvite plugin:
 
 ```typescript
 import Fastify from "fastify";
-import { plugin } from "unvite/plugins/fastify";
+import { plugin } from "unvitejs/plugins/fastify";
 
 const app = Fastify({ logger: true });
 
@@ -55,7 +55,7 @@ HTTP server.
 Enable SSR in `vite.config.ts`:
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: true,
@@ -94,7 +94,7 @@ For advanced integrations that do not use the Fastify plugin lifecycle, Unvite
 also exposes an explicit `close()` function:
 
 ```typescript
-import { close } from "unvite/plugins/fastify";
+import { close } from "unvitejs/plugins/fastify";
 
 await close();
 ```

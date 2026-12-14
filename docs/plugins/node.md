@@ -6,7 +6,7 @@ It supports Vite development middleware, HMR, production static files, and SSR.
 ## Installation
 
 ```bash
-pnpm add unvite vite
+pnpm add unvitejs vite
 ```
 
 ## Register the middleware
@@ -16,7 +16,7 @@ does not handle:
 
 ```typescript
 import { createServer } from "node:http";
-import { attachServer, close, plugin } from "unvite/plugins/node";
+import { attachServer, close, plugin } from "unvitejs/plugins/node";
 
 const server = createServer((request, response) => {
   void plugin(request, response, (error) => {
@@ -49,7 +49,7 @@ transforms, assets, and HMR.
 Enable SSR in `vite.config.ts`:
 
 ```typescript
-import { defineConfig } from "unvite";
+import { defineConfig } from "unvitejs";
 
 export default defineConfig({
   ssr: true,
