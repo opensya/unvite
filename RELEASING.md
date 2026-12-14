@@ -80,6 +80,22 @@ chore: release v1.2.3
 Release It publishes the package only after the checks, build, and package
 dry-run have passed.
 
+## Release approval
+
+The release job uses the protected GitHub environment named `release`. The CI
+job must pass first, then GitHub pauses the release job until an authorized
+reviewer approves it.
+
+Configure the approval rule in **Settings → Environments → release**:
+
+1. Create an environment named `release`.
+2. Add the maintainers who are allowed to approve releases as required
+   reviewers.
+3. Optionally restrict the environment to the `main` and `dev` branches.
+
+Without this environment configuration, GitHub will not request approval
+before running the release job.
+
 ## Conventional Commits
 
 Use Conventional Commit messages so the recommended version and changelog are

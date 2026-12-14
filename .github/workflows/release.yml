@@ -49,6 +49,7 @@ jobs:
   release:
     name: Release
     needs: ci
+    environment: release
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'pull_request' &&
