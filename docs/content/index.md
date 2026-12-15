@@ -1,9 +1,7 @@
 ---
 title: Unvite.js
 description: Integrate Vite into any HTTP server without changing your backend architecture.
-navigation:
-  title: Introduction
-  icon: i-lucide-house
+navigation: false
 ---
 
 # Unvite.js
