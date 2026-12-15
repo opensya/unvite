@@ -12,7 +12,7 @@ navigation: false
   ::u-container{class="relative"}
     ::div{class="flex flex-col"}
 
-      <h1 class="font-notch text-9xl mb-0">Unvite</h1>
+      <h1 class="font-notch mb-0">Unvite</h1>
 
       ::div
         Integrate Vite into your existing Node.js, Bun, or Deno server without
