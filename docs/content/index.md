@@ -85,6 +85,9 @@ leading: h-38 flex items-start
 class: gap-3
 ---
 
+::u-page-card{title="NestJS" description="Use the native UnviteModule.forRoot() integration in NestJS." icon="i-simple-icons-nestjs" to="/plugins/nestjs"}
+::
+
 ::u-page-card{title="Express" description="Attach Vite to an Express application with standard middleware." icon="i-simple-icons-express" to="/plugins/express"}
 ::
 
@@ -92,9 +95,6 @@ class: gap-3
 ::
 
 ::u-page-card{title="Hono" description="Use Vite with Hono's Web Standard request and response APIs." icon="i-simple-icons-hono" to="/plugins/hono"}
-::
-
-::u-page-card{title="NestJS" description="Use the native UnviteModule.forRoot() integration in NestJS." icon="i-simple-icons-nestjs" to="/plugins/nestjs"}
 ::
 
 ::u-page-card{title="Node.js" description="Connect Vite to a native Node.js HTTP server." icon="i-simple-icons-nodedotjs" to="/plugins/node"}
