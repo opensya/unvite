@@ -1,8 +1,26 @@
 ---
-title: Unvite.js
+title: Unvite
 description: Integrate Vite into any HTTP server without changing your backend architecture.
 navigation: false
 ---
+
+::div{class="py-16 relative rounded-3xl overflow-hidden mt-24"}
+  ::div{class="absolute inset-0 bg-linear-to-br from-purple-500 dark:to-neutral-950"}
+    <AppGrain aria-hidden="true" class="absolute inset-0 opacity-50" />
+  ::
+
+  ::u-container{class="relative"}
+    ::div{class="flex flex-col"}
+      # Unvite{class="font-notch"}
+
+      Integrate Vite into your existing Node.js, Bun, or Deno server without
+      replacing your framework, router, or application architecture.
+    ::
+  ::
+::
+
+Unvite connects [Vite](https://vite.dev/) to an existing HTTP server. It gives you Vite development features, HMR, production assets, and optional SSR while letting your backend keep its own routing and lifecycle.
+
 
 ::u-page-grid
 ---
