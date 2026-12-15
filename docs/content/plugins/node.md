@@ -1,4 +1,9 @@
-# Node.js
+---
+title: Node.js
+description: Integrate Vite into a native Node.js HTTP server with Unvite.js.
+navigation:
+  icon: i-simple-icons-nodedotjs
+---
 
 Unvite.js integrates with native Node.js HTTP servers through the Node middleware.
 It supports Vite development middleware, HMR, production static files, and SSR.

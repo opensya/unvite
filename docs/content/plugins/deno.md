@@ -1,4 +1,9 @@
-# Deno
+---
+title: Deno
+description: Integrate Vite with Deno through Unvite.js's Web plugin.
+navigation:
+  icon: i-simple-icons-deno
+---
 
 Deno applications use Unvite.js's Web plugin with the native `Deno.serve` API.
 The Web plugin supports development middleware, production static files, and

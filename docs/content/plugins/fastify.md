@@ -1,4 +1,9 @@
-# Fastify
+---
+title: Fastify
+description: Integrate Vite into Fastify with lifecycle-aware Unvite.js middleware.
+navigation:
+  icon: i-simple-icons-fastify
+---
 
 Unvite.js integrates with Fastify through a Fastify plugin. It uses Fastify's
 request lifecycle, preserves Fastify routes, and automatically closes Vite when

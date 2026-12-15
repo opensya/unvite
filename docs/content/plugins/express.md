@@ -1,4 +1,9 @@
-# Express
+---
+title: Express
+description: Integrate Vite into an Express application with Unvite.js middleware.
+navigation:
+  icon: i-simple-icons-express
+---
 
 Unvite.js integrates with Express through a standard Express middleware. It
 supports Vite development middleware, HMR, production static files, and SSR.

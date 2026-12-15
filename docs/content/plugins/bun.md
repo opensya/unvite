@@ -1,4 +1,9 @@
-# Bun
+---
+title: Bun
+description: Integrate Vite with Bun through Unvite.js's Web plugin.
+navigation:
+  icon: i-simple-icons-bun
+---
 
 Bun serves Hono and other Web Standard applications through a `fetch` handler.
 Use Unvite.js's Web plugin to integrate Vite with Bun.

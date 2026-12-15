@@ -1,4 +1,9 @@
-# NestJS
+---
+title: NestJS
+description: Integrate Vite into NestJS with the native UnviteModule API.
+navigation:
+  icon: i-simple-icons-nestjs
+---
 
 Unvite.js integrates with NestJS applications through a middleware compatible with
 Nest's `MiddlewareConsumer`. The current integration targets NestJS applications

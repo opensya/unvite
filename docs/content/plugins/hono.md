@@ -1,4 +1,9 @@
-# Hono
+---
+title: Hono
+description: Integrate Vite into Hono with Unvite.js Web Standard middleware.
+navigation:
+  icon: i-simple-icons-hono
+---
 
 Unvite.js integrates with Hono through a middleware compatible with Hono's Web
 Standard request and response APIs.
