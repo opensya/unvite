@@ -57,7 +57,6 @@ jobs:
       (github.event.pull_request.base.ref == 'main' ||
       github.event.pull_request.base.ref == 'dev'))
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout release branch with history and tags
         uses: actions/checkout@v4
